@@ -36,6 +36,12 @@ const viewGiftImg = document.getElementById("viewGiftImg");
 const viewSender = document.getElementById("viewSender");
 const viewMessage = document.getElementById("viewMessage");
 
+const GIFT_IMAGES = {
+    "gift1.png": "images/gift1.png",
+    "gift2.png": "images/gift2.png",
+    "gift3.png": "images/gift3.png"
+};
+
 let selectedGift = "gift1.png";
 
 giftOptions.forEach((btn) => {
@@ -131,13 +137,15 @@ onValue(giftsRef, (snapshot) => {
         btn.style.top = `${gift.y}%`;
         btn.setAttribute("aria-label", `Gift from ${gift.name}`);
 
+        const giftSrc = GIFT_IMAGES[gift.picture] || GIFT_IMAGES["gift1.png"];
+
         const img = document.createElement("img");
-        img.src = gift.picture || "gift1.png";
+        img.src = giftSrc;
         img.alt = "Gift";
 
         btn.appendChild(img);
         btn.addEventListener("click", () => {
-            viewGiftImg.src = gift.picture || "gift1.png";
+            viewGiftImg.src = giftSrc;
             viewSender.textContent = `From ${gift.name}`;
             viewMessage.textContent = gift.message;
             viewModal.classList.remove("hidden");
@@ -145,6 +153,9 @@ onValue(giftsRef, (snapshot) => {
 
         giftsLayer.appendChild(btn);
     });
+}, (err) => {
+    console.error("Failed to load gifts:", err);
+    giftCount.textContent = "Could not load gifts";
 });
 
 const canvas = document.getElementById("snowCanvas");
