@@ -1,0 +1,66 @@
+<html>
+  <title>GIFTS HOORAY :D</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="snowCanvas"></canvas>
+
+  <main class="container">
+    <h1 class="title">GIFTS HOORAY :D</h1>
+    <p class="subtitle" id="giftCount">0 gifts</p>
+
+    <div class="tree-wrapper" id="treeWrapper">
+      <img src="tree.png" alt="Christmas Tree" class="tree-img" id="treeImg">
+      <div class="gifts-layer" id="giftsLayer"></div>
+    </div>
+
+    <button class="leave-btn" id="leaveGiftBtn">leave me a gift!</button>
+  </main>
+
+  <div class="modal-backdrop hidden" id="addModal">
+    <div class="modal">
+      <button class="close-btn" id="closeAddModal">&times;</button>
+      <h2>Leave a Gift</h2>
+      <form id="giftForm">
+        <label>
+          Pick a gift
+          <div class="gift-picker" id="giftPicker">
+            <button type="button" class="gift-option selected" data-gift="gift1.png">
+              <img src="gift1.png" alt="Gift 1">
+            </button>
+            <button type="button" class="gift-option" data-gift="gift2.png">
+              <img src="gift2.png" alt="Gift 2">
+            </button>
+            <button type="button" class="gift-option" data-gift="gift3.png">
+              <img src="gift3.png" alt="Gift 3">
+            </button>
+          </div>
+        </label>
+
+        <label>
+          Your name
+          <input type="text" id="senderInput" maxlength="30" placeholder="Santa" required>
+        </label>
+
+        <label>
+          Your message
+          <textarea id="messageInput" maxlength="200" rows="3" placeholder="Merry Christmas!" required></textarea>
+        </label>
+
+        <button type="submit" class="submit-btn" id="submitGiftBtn">Hang Gift</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="viewModal">
+    <div class="modal view-modal">
+      <button class="close-btn" id="closeViewModal">&times;</button>
+      <img src="" alt="Gift" class="view-gift-img" id="viewGiftImg">
+      <h2 id="viewSender"></h2>
+      <p id="viewMessage" class="view-message"></p>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
